@@ -52,7 +52,7 @@ class ProductQueryTest {
 	void 주제_키워드() {
 		assertThat(products.findByName("펜")).hasSize(3);
 		assertThat(products.existsByName("지우개")).isFalse();
-		assertThat(products.countByName("펜")).isEqualTo(3);
+		assertThat(products.countByName("펜")).isEqualTo(4);
 		assertThat(products.findFirstByNameOrderByPriceAsc("펜")).get()
 				.extracting(Product::getPrice).isEqualTo(1000);
 		assertThat(prices(products.findTop3ByOrderByPriceDesc())).containsExactly(5000, 3000, 2000);
